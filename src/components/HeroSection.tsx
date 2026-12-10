@@ -32,9 +32,9 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <h1 className="mt-6 font-display text-4xl leading-[1.06] font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.55rem]">
-            Free Signals. Precision Entries.{' '}
+            Sharp Setups. Global Markets.{' '}
             <span className="bg-gradient-to-r from-cyan-300 via-slate-100 to-violet-400 bg-clip-text text-transparent">
-              Revenue Share Income.
+              Earn on Repeat.
             </span>
           </h1>
 
