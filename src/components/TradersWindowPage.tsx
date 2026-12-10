@@ -7,7 +7,7 @@ import { FooterAndConcierge } from './FooterAndConcierge';
 export const TradersWindowPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#05070E] text-[#F1F5FF]">
-      <Navbar isSubPage />
+      <Navbar isSubPage registerHref={BRAND.derivLink} />
 
       <main>
         {/* Top Hero Banner */}

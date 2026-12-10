@@ -22,7 +22,10 @@ export const WatcherMark: React.FC<{ className?: string }> = ({ className = 'w-9
   </div>
 );
 
-export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false }) => {
+export const Navbar: React.FC<{ isSubPage?: boolean; registerHref?: string }> = ({
+  isSubPage = false,
+  registerHref = BRAND.derivLink,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const resolveHref = (item: (typeof NAV_LINKS)[number]) => {
@@ -75,7 +78,7 @@ export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false })
             WhatsApp Desk
           </a>
           <a
-            href={isSubPage ? BRAND.derivLink : '#get-signals'}
+            href={isSubPage ? registerHref : '#get-signals'}
             target={isSubPage ? '_blank' : undefined}
             rel={isSubPage ? 'noopener noreferrer' : undefined}
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2 text-xs font-bold text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.22)] transition-all hover:brightness-110"
@@ -134,7 +137,7 @@ export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false })
                 Chat on WhatsApp ({BRAND.phoneDisplay})
               </a>
               <a
-                href={isSubPage ? BRAND.derivLink : '#get-signals'}
+                href={isSubPage ? registerHref : '#get-signals'}
                 target={isSubPage ? '_blank' : undefined}
                 rel={isSubPage ? 'noopener noreferrer' : undefined}
                 onClick={() => setMobileOpen(false)}

@@ -4,6 +4,7 @@ export const BRAND = {
   websiteUrl: 'https://www.marketwatch.official.co.zw',
   logoSrc: '/market-watch-logo.jpg',
   derivLink: 'https://t.deriv.link?t=MRUZ7GAWS3HY',
+  affiliateLink: 'https://track.gowt.me/visit/?bta=81373&brand=weltrade',
   tagline: 'Navigating the Market. From Chats to Cash.',
   motto: 'A No Trade is a good trade.',
   category: 'Trading Education, Signals & Partner Network',
@@ -394,23 +395,23 @@ export const TESTIMONIALS = [
   {
     quote:
       'My confidence in trading has improved massively. Having Forex, Gold, Derived Indices, and Crypto in one place makes execution effortless.',
-    author: 'Tafadzwa G.',
+    author: 'Tendai K.',
     role: 'Forex & Gold Trader · Harare',
-    initials: 'TG',
+    initials: 'TK',
   },
   {
     quote:
       'The signals are structured and easy to follow. Exact Buy Limit entries, Stop Loss, and Take Profit levels remove all the guesswork.',
-    author: 'Karen M.',
+    author: 'Nomsa C.',
     role: 'Derived Indices Member',
-    initials: 'KM',
+    initials: 'NC',
   },
   {
     quote:
       'The affiliate model makes long-term sense. No trading required—I simply share my verified link and earn recurring commissions.',
-    author: 'Liberty M.',
+    author: 'Daniel R.',
     role: 'Market Watch Affiliate Partner',
-    initials: 'LM',
+    initials: 'DR',
   },
 ];
 

@@ -14,7 +14,7 @@ import { FooterAndConcierge } from './FooterAndConcierge';
 export const AffiliatesWindowPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#05070E] text-[#F1F5FF]">
-      <Navbar isSubPage />
+      <Navbar isSubPage registerHref={BRAND.affiliateLink} />
 
       <main>
         {/* Top Banner */}
@@ -141,7 +141,7 @@ export const AffiliatesWindowPage: React.FC = () => {
               <div className="mt-8 flex flex-col items-center gap-4">
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={BRAND.derivLink}
+                    href={BRAND.affiliateLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-violet-500 px-8 py-4 text-sm font-bold text-white shadow-[0_0_32px_rgba(139,92,246,0.3)] transition-all hover:scale-[1.02] hover:brightness-110 sm:text-base"
@@ -160,12 +160,12 @@ export const AffiliatesWindowPage: React.FC = () => {
                   </a>
                 </div>
                 <a
-                  href={BRAND.derivLink}
+                  href={BRAND.affiliateLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="break-all font-mono text-xs text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-violet-200"
                 >
-                  {BRAND.derivLink}
+                  {BRAND.affiliateLink}
                 </a>
               </div>
             </div>

@@ -207,7 +207,7 @@ export const FaqAndContact: React.FC = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Tafadzwa"
+                      placeholder="e.g. Tendai"
                       className="mt-1.5 w-full rounded-xl border border-slate-300/15 bg-[#05070E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
                     />
                   </div>
