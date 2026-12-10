@@ -26,23 +26,24 @@ export const HeroSection: React.FC = () => {
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.07] px-3.5 py-1.5 text-xs font-medium text-cyan-200">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22D3EE]" />
-            <span className="font-mono tracking-wide uppercase">
-              Forex · Bitcoin · Synthetic Indices
+            <span className="font-mono tracking-wide">
+              {BRAND.domain}
             </span>
           </div>
 
           <h1 className="mt-6 font-display text-4xl leading-[1.06] font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.55rem]">
-            Precision Entries.{' '}
+            Free Signals. Precision Entries.{' '}
             <span className="bg-gradient-to-r from-cyan-300 via-slate-100 to-violet-400 bg-clip-text text-transparent">
-              From Chats to Cash.
+              Revenue Share Income.
             </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Welcome to <strong className="font-semibold text-white">{BRAND.name}</strong> —
-            Harare&apos;s disciplined trading hub &amp; partner network. Access structured{' '}
-            <span className="text-cyan-300">Buy Limit &amp; Sell Limit</span> signals, 1-on-1
-            mentorship, and a recurring affiliate revenue share model built for longevity.
+            Join <strong className="font-semibold text-white">{BRAND.name}</strong> and trade{' '}
+            <span className="text-cyan-300">
+              Forex Pairs, Commodities, Derived Indices, Stocks &amp; Crypto
+            </span>{' '}
+            all in the same place—or partner as an affiliate to earn recurring commissions.
           </p>
 
           {/* Signature Quote Callout */}
@@ -57,20 +58,30 @@ export const HeroSection: React.FC = () => {
           {/* Primary Actions */}
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
             <a
-              href="#get-signals"
+              href="?view=traders"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-3.5 text-sm font-bold text-[#05070E] shadow-[0_0_32px_rgba(34,211,238,0.25)] transition-all hover:scale-[1.01] hover:brightness-110"
             >
-              Get Free Daily Signals
+              For Traders — Start Trading
               <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="?view=affiliates"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-400/35 bg-violet-500/10 px-6 py-3.5 text-sm font-semibold text-violet-200 transition-colors hover:border-violet-400/60 hover:bg-violet-500/20"
+            >
+              Start Earning as an Affiliate
             </a>
             <a
               href={BRAND.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300/20 bg-[#0B1020]/90 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/50 hover:bg-[#11182E]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300/20 bg-[#0B1020]/90 px-5 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/50 hover:bg-[#11182E]"
             >
               <MessageCircle className="h-4 w-4 text-cyan-400" />
-              Message on WhatsApp
+              WhatsApp
             </a>
           </div>
 
@@ -110,8 +121,8 @@ export const HeroSection: React.FC = () => {
             <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-slate-300/10 bg-[#070A14]">
               {!imgError ? (
                 <img
-                  src="/watcher-hero.jpg"
-                  alt="The Watcher cyber-noir market strategist artwork"
+                  src={BRAND.logoSrc}
+                  alt="Market Watch Bitcoin hooded cyber-noir emblem"
                   onError={() => setImgError(true)}
                   className="h-full w-full object-cover object-center"
                 />
@@ -134,7 +145,7 @@ export const HeroSection: React.FC = () => {
               <div className="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-300/20 bg-[#05070E]/92 px-2.5 py-1 font-mono text-[10px] tracking-wider text-slate-200 uppercase">
                   <Sparkles className="h-3 w-3 shrink-0 text-amber-400" />
-                  Watcher Desk
+                  Market Watch
                 </span>
                 <span className="whitespace-nowrap rounded-md border border-cyan-400/35 bg-[#061824]/92 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-300">
                   SAMPLE SETUP FORMAT

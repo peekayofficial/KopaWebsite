@@ -46,7 +46,7 @@ export const FaqAndContact: React.FC = () => {
           email: email.trim(),
           whatsapp: whatsapp.trim() || 'Not provided',
           interest_path: track,
-          _subject: `New ${track} Request — The Watcher Website`,
+          _subject: `New ${track} Request — ${BRAND.name} (${BRAND.domain})`,
         }),
       });
 
@@ -61,7 +61,7 @@ export const FaqAndContact: React.FC = () => {
   };
 
   const prefilledWhatsappLink = `https://wa.me/263711680162?text=${encodeURIComponent(
-    `Hello The Watcher, my name is ${name || 'a new member'} (${email || 'no email'}). I am interested in: ${track}.`
+    `Hello ${BRAND.name}, my name is ${name || 'a new member'} (${email || 'no email'}). I am interested in: ${track}.`
   )}`;
 
   return (
@@ -121,7 +121,7 @@ export const FaqAndContact: React.FC = () => {
             </h2>
             <p className="mt-2 text-sm text-slate-300">
               Leave your contact details to receive free daily setup alerts, mentorship info, or
-              affiliate revenue share terms directly from The Watcher desk.
+              affiliate revenue share terms directly from the {BRAND.name} desk.
             </p>
 
             {status === 'submitted' ? (
@@ -282,6 +282,7 @@ export const FaqAndContact: React.FC = () => {
               <h3 className="font-display text-xl font-bold text-white">
                 Official {BRAND.name} Desk
               </h3>
+              <p className="mt-1 font-mono text-xs text-cyan-300">{BRAND.domain}</p>
               <p className="mt-1.5 text-sm text-slate-400">{BRAND.tagline}</p>
 
               <div className="mt-6 space-y-4">

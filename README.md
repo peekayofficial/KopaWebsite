@@ -1,12 +1,12 @@
-# The Watcher — Trading Signals, Education & Partner Portal
+# Market Watch (`www.marketwatch.official.co.zw`)
 
-Modern dark cyber-noir web application for **The Watcher** (*"Navigating the Market. From Chats to Cash."*), built with **React 19, Vite, Tailwind CSS v4, TypeScript, and Lucide Icons**.
+Premium dark cyber-noir trading, education, and affiliate portal for **Market Watch**, built with **React 19, Vite, Tailwind CSS v4, TypeScript, and Lucide Icons**.
 
 ## Features
-- **Interactive Setup Blueprint:** Inspect sample `BUY LIMIT` / `SELL LIMIT` trade plans across `JUMP 100`, `XAUUSD`, and `BTCUSD`.
-- **Dual-Path Growth Tracks:** Dedicated onboarding paths for **Traders** (free daily signals, mentorship, risk discipline) and **Affiliates** (recurring revenue share model).
-- **Filterable Execution Archive:** Browse sample historical setups by market category with inline SVG sparklines and risk-to-reward metrics.
-- **Direct Access & Lead Capture:** Path-aware signup form, interactive FAQ accordion, and direct WhatsApp (`+263 71 168 0162`) and social integrations.
+- **Brand Identity & Logo:** Uses the official Bitcoin hooded cyber-noir emblem (`public/market-watch-logo.jpg`) and `www.marketwatch.official.co.zw` branding.
+- **Dedicated Traders Window (`?view=traders`):** Opens a new window showing step-by-step registration & verification instructions, emphasizing registering and trading all markets in the same place across **Forex Pairs, Commodities, Derived Indices, Stocks, Stock Indices, and Crypto**, ending with the official registration link (`https://t.deriv.link?t=MRUZ7GAWS3HY`).
+- **Dedicated Affiliates Window (`?view=affiliates`):** Opens a new window outlining step-by-step partner onboarding, benefits (no trading required, recurring commissions, network growth), and the registration link.
+- **Interactive Setup Blueprint & Execution Archive:** Inspect structured `BUY LIMIT` / `SELL LIMIT` plans and filterable trade performance cards.
 
 ## Local Development
 ```bash

@@ -2,7 +2,10 @@ import React from 'react';
 import { BRAND } from '../data/siteData';
 import { WatcherMark } from './Navbar';
 
-export const FooterAndConcierge: React.FC = () => {
+export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
+  isSubPage = false,
+}) => {
+  const homeAnchor = (hash: string) => (isSubPage ? `/${hash}` : hash);
   return (
     <footer className="bg-[#04060B] py-14 text-slate-400">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -14,14 +17,14 @@ export const FooterAndConcierge: React.FC = () => {
                 <div className="font-display text-base font-bold tracking-wider text-white uppercase">
                   {BRAND.name}
                 </div>
-                <div className="font-mono text-[10px] tracking-widest text-cyan-400 uppercase">
-                  {BRAND.location}
+                <div className="font-mono text-[10px] tracking-wider text-cyan-400">
+                  {BRAND.domain}
                 </div>
               </div>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              {BRAND.tagline} Disciplined setups across Forex, Gold, Bitcoin, and Synthetic
-              Indices—plus a structured affiliate partner track.
+              {BRAND.tagline} Trade Forex Pairs, Commodities, Derived Indices, Stocks &amp; Crypto
+              in one place—plus a structured affiliate partner track.
             </p>
             <p className="mt-3 font-mono text-xs text-amber-300/95">
               &ldquo;{BRAND.motto}&rdquo;
@@ -34,27 +37,37 @@ export const FooterAndConcierge: React.FC = () => {
             </div>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               <li>
-                <a href="#philosophy" className="hover:text-cyan-300">
-                  The Watcher Code
+                <a
+                  href="?view=traders"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-300"
+                >
+                  For Traders (All Markets)
                 </a>
               </li>
               <li>
-                <a href="#paths" className="hover:text-cyan-300">
-                  For Traders &amp; Affiliates
+                <a
+                  href="?view=affiliates"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-300"
+                >
+                  For Affiliates
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-cyan-300">
+                <a href={homeAnchor('#how-it-works')} className="hover:text-cyan-300">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#results" className="hover:text-cyan-300">
+                <a href={homeAnchor('#results')} className="hover:text-cyan-300">
                   Trading Results
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-cyan-300">
+                <a href={homeAnchor('#faq')} className="hover:text-cyan-300">
                   FAQ
                 </a>
               </li>

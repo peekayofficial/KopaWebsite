@@ -11,7 +11,7 @@ export const PhilosophyAndPaths: React.FC = () => {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
-                The Watcher Code
+                The Market Watch Code
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Built on Patience, Not Impulse.
@@ -53,8 +53,8 @@ export const PhilosophyAndPaths: React.FC = () => {
               Trade With Precision — Or Earn as a Partner.
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Whether you execute charts daily or build communities, The Watcher gives you a clear,
-              structured track.
+              Whether you execute charts daily or build communities, Market Watch gives you a
+              clear, structured track.
             </p>
           </div>
 
@@ -114,8 +114,8 @@ export const PhilosophyAndPaths: React.FC = () => {
                   <div className="mt-8 flex flex-col gap-3 pt-2 sm:flex-row">
                     <a
                       href={path.ctaHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={path.openInNewWindow ? '_blank' : undefined}
+                      rel={path.openInNewWindow ? 'noopener noreferrer' : undefined}
                       className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-all hover:brightness-110 ${
                         isCyan
                           ? 'bg-cyan-400 text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.2)]'
@@ -127,6 +127,8 @@ export const PhilosophyAndPaths: React.FC = () => {
                     </a>
                     <a
                       href={path.secondaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center justify-center rounded-xl border border-slate-300/15 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-300/35 hover:text-white"
                     >
                       {path.secondaryLabel}

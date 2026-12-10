@@ -7,7 +7,7 @@ import {
   type TradeResultCase,
 } from '../data/siteData';
 
-const CATEGORIES: ResultCategory[] = ['All', 'XAUUSD', 'Synthetic', 'BTCUSD'];
+const CATEGORIES: ResultCategory[] = ['All', 'XAUUSD', 'Derived', 'BTCUSD'];
 
 const SparklineChart: React.FC<{ points: number[]; positive?: boolean }> = ({
   points,
