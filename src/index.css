@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05070E;
+  --color-surface: #0B1020;
+  --color-surface-elevated: #11182E;
+  --color-ink: #F1F5FF;
+  --color-muted: #8B98B8;
+  --color-cyan-signal: #22D3EE;
+  --color-violet-noir: #8B5CF6;
+  --color-gold-edge: #F5B742;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #05070E;
+    color: #F1F5FF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle architectural grid overlay */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 224, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 224, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ticker marquee animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
