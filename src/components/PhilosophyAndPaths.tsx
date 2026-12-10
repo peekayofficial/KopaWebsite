@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Check, Layers, Users, Waypoints } from 'lucide-react';
-import { HOW_IT_WORKS, PATHS, PHILOSOPHY_PILLARS } from '../data/siteData';
+import { BRAND, HOW_IT_WORKS, PATHS, PHILOSOPHY_PILLARS } from '../data/siteData';
 
 export const PhilosophyAndPaths: React.FC = () => {
   return (
@@ -111,28 +111,46 @@ export const PhilosophyAndPaths: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="mt-8 flex flex-col gap-3 pt-2 sm:flex-row">
-                    <a
-                      href={path.ctaHref}
-                      target={path.openInNewWindow ? '_blank' : undefined}
-                      rel={path.openInNewWindow ? 'noopener noreferrer' : undefined}
-                      className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-all hover:brightness-110 ${
-                        isCyan
-                          ? 'bg-cyan-400 text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.2)]'
-                          : 'bg-violet-500 text-white shadow-[0_0_24px_rgba(139,92,246,0.25)]'
-                      }`}
-                    >
-                      {path.ctaLabel}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                    <a
-                      href={path.secondaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-300/15 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-300/35 hover:text-white"
-                    >
-                      {path.secondaryLabel}
-                    </a>
+                  <div className="mt-8 space-y-3 pt-2">
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <a
+                        href={path.ctaHref}
+                        target={path.openInNewWindow ? '_blank' : undefined}
+                        rel={path.openInNewWindow ? 'noopener noreferrer' : undefined}
+                        className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-all hover:brightness-110 ${
+                          isCyan
+                            ? 'bg-cyan-400 text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.2)]'
+                            : 'bg-violet-500 text-white shadow-[0_0_24px_rgba(139,92,246,0.25)]'
+                        }`}
+                      >
+                        {path.ctaLabel}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={path.secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-300/15 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-300/35 hover:text-white"
+                      >
+                        {path.secondaryLabel}
+                      </a>
+                    </div>
+                    {!isCyan && (
+                      <div className="rounded-xl border border-violet-400/25 bg-[#05070E]/75 px-4 py-3 text-xs">
+                        <span className="block font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                          Direct Affiliate Registration Link
+                        </span>
+                        <a
+                          href={BRAND.affiliateLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1.5 break-all font-mono text-xs font-semibold text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-violet-200"
+                        >
+                          {BRAND.affiliateLink}
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </article>
               );

@@ -88,6 +88,31 @@ export const AffiliatesWindowPage: React.FC = () => {
                   </div>
                 ))}
               </div>
+
+              <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-violet-400/25 bg-[#05070E]/80 p-4 sm:flex-row sm:items-center">
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                    Official Affiliate Link
+                  </span>
+                  <a
+                    href={BRAND.affiliateLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block break-all font-mono text-xs font-semibold text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-violet-200"
+                  >
+                    {BRAND.affiliateLink}
+                  </a>
+                </div>
+                <a
+                  href={BRAND.affiliateLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-bold text-white transition-all hover:brightness-110"
+                >
+                  Open Affiliate Link
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
