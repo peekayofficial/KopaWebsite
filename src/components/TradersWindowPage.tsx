@@ -7,7 +7,6 @@ import {
   Download,
   FileText,
   Layers,
-  MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
 import { BEGINNER_MATERIALS, BRAND, TRADABLE_MARKETS, TRADER_STEPS } from '../data/siteData';
@@ -207,35 +206,28 @@ export const TradersWindowPage: React.FC = () => {
                     <h3 className="mt-4 font-display text-lg font-bold text-white sm:text-xl">
                       {doc.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{doc.description}</p>
+                    <p className="mt-1 font-mono text-xs text-cyan-300/90">{doc.meta}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{doc.description}</p>
                   </div>
 
-                  <div className="mt-6 border-t border-slate-300/10 pt-4">
-                    {doc.fileUrl ? (
-                      <a
-                        href={doc.fileUrl}
-                        download
-                        className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-xs font-bold text-[#05070E] transition-all hover:brightness-110"
-                      >
-                        <Download className="h-4 w-4" />
-                        Download PDF
-                      </a>
-                    ) : (
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="font-mono text-xs text-amber-300">
-                          PDF attachment pending upload
-                        </span>
-                        <a
-                          href={BRAND.whatsappMaterialsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-400/60"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5 text-cyan-400" />
-                          Request PDF on WhatsApp
-                        </a>
-                      </div>
-                    )}
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-300/10 pt-4">
+                    <a
+                      href={doc.fileUrl}
+                      download={doc.fileName}
+                      className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-xs font-bold text-[#05070E] transition-all hover:brightness-110"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download PDF
+                    </a>
+                    <a
+                      href={doc.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300/20 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                    >
+                      Read in Browser
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   </div>
                 </article>
               ))}

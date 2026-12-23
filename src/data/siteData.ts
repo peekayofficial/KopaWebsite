@@ -147,24 +147,32 @@ export interface BeginnerMaterial {
   id: string;
   title: string;
   level: string;
+  meta: string;
   description: string;
-  fileUrl?: string;
+  fileUrl: string;
+  fileName: string;
 }
 
 export const BEGINNER_MATERIALS: BeginnerMaterial[] = [
   {
-    id: 'guide-foundations',
-    title: 'Beginner Trading Foundations (PDF)',
-    level: 'Module 01 · Starter Guide',
+    id: 'guide-babypips-school',
+    title: 'School of Pipsology — Beginner’s Guide to Forex Trading',
+    level: 'Guide 01 · BabyPips Edition',
+    meta: '233 Pages · 2.7 MB PDF',
     description:
-      'Core market terminology, lot sizing, leverage basics, and how to read candlestick structure cleanly.',
+      'Complete beginner-to-intermediate curriculum covering Forex basics, Japanese candlesticks, support & resistance, Fibonacci, moving averages, trading systems, and risk management.',
+    fileUrl: '/materials/School-of-Pipsology-Beginners-Guide.pdf',
+    fileName: 'School-of-Pipsology-Beginners-Guide.pdf',
   },
   {
-    id: 'guide-orders-risk',
-    title: 'Limit Orders & Risk Management Playbook (PDF)',
-    level: 'Module 02 · Execution Rules',
+    id: 'guide-candlestick-bible',
+    title: 'The Candlestick Trading Bible',
+    level: 'Guide 02 · Price Action',
+    meta: '168 Pages · 2.7 MB PDF',
     description:
-      'Step-by-step rules for Buy Limit, Sell Limit, Stop Loss placement, and protecting capital.',
+      'Price-action handbook on candlestick anatomy, market structure, top-down analysis, Pin Bar & Engulfing Bar setups, Inside Bar breakouts, and position sizing.',
+    fileUrl: '/materials/The-Candlestick-Trading-Bible.pdf',
+    fileName: 'The-Candlestick-Trading-Bible.pdf',
   },
 ];
 
