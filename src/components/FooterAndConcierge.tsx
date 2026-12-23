@@ -18,13 +18,13 @@ export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
                   {BRAND.name}
                 </div>
                 <div className="font-mono text-[10px] tracking-wider text-cyan-400">
-                  {BRAND.domain}
+                  {BRAND.subtitle}
                 </div>
               </div>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {BRAND.tagline} Trade Forex Pairs, Commodities, Derived Indices, Stocks &amp; Crypto
-              in one place—plus a structured affiliate partner track.
+              in one unified Weltrade account.
             </p>
             <p className="mt-3 font-mono text-xs text-amber-300/95">
               &ldquo;{BRAND.motto}&rdquo;
@@ -48,12 +48,12 @@ export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
               </li>
               <li>
                 <a
-                  href="?view=affiliates"
+                  href={BRAND.weltradeLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-cyan-300"
                 >
-                  For Affiliates
+                  Register on Weltrade
                 </a>
               </li>
               <li>
@@ -132,14 +132,14 @@ export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
           <p className="text-xs leading-relaxed text-slate-400">
             <strong className="text-slate-200">Risk Disclosure:</strong> Trading Forex, CFDs,
             Cryptocurrencies, and Synthetic Indices involves substantial risk of loss and is not
-            suitable for every investor. All signals, chart ideas, and educational commentary shared
+            suitable for every investor. All setups, chart ideas, and educational commentary shared
             by {BRAND.name} are for informational and educational purposes only and do not
             constitute financial advice. Never trade with money you cannot afford to lose.
           </p>
           <div className="flex flex-col justify-between gap-2 text-xs text-slate-400 sm:flex-row sm:items-center">
             <span>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</span>
             <span className="font-mono text-[11px] text-slate-400">
-              Harare, Zimbabwe · Trading Education &amp; Signals
+              Harare, Zimbabwe · Trading Education &amp; Market Analysis
             </span>
           </div>
         </div>

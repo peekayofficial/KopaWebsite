@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Crosshair, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Crosshair, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import { BRAND, SIGNAL_BLUEPRINTS } from '../data/siteData';
 
 export const HeroSection: React.FC = () => {
@@ -26,15 +26,15 @@ export const HeroSection: React.FC = () => {
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.07] px-3.5 py-1.5 text-xs font-medium text-cyan-200">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22D3EE]" />
-            <span className="font-mono tracking-wide">
-              {BRAND.domain}
+            <span className="font-mono tracking-wide uppercase">
+              {BRAND.name} · Weltrade Partner
             </span>
           </div>
 
           <h1 className="mt-6 font-display text-4xl leading-[1.06] font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.55rem]">
             Sharp Setups. Global Markets.{' '}
             <span className="bg-gradient-to-r from-cyan-300 via-slate-100 to-violet-400 bg-clip-text text-transparent">
-              Earn on Repeat.
+              Trade With Edge.
             </span>
           </h1>
 
@@ -43,7 +43,7 @@ export const HeroSection: React.FC = () => {
             <span className="text-cyan-300">
               Forex Pairs, Commodities, Derived Indices, Stocks &amp; Crypto
             </span>{' '}
-            all in the same place—or partner as an affiliate to earn recurring commissions.
+            all in the same place—backed by beginner trading guides and disciplined market levels.
           </p>
 
           {/* Signature Quote Callout */}
@@ -56,23 +56,24 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Primary Actions */}
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="?view=traders"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-3.5 text-sm font-bold text-[#05070E] shadow-[0_0_32px_rgba(34,211,238,0.25)] transition-all hover:scale-[1.01] hover:brightness-110"
             >
-              For Traders — Start Trading
+              For Trading — Markets &amp; PDFs
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="?view=affiliates"
+              href={BRAND.weltradeLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-400/35 bg-violet-500/10 px-6 py-3.5 text-sm font-semibold text-violet-200 transition-colors hover:border-violet-400/60 hover:bg-violet-500/20"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-6 py-3.5 text-sm font-semibold text-cyan-200 transition-colors hover:border-cyan-400/60 hover:bg-cyan-400/20"
             >
-              Start Earning as an Affiliate
+              For Traders (Weltrade)
+              <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href={BRAND.whatsappUrl}
@@ -97,10 +98,10 @@ export const HeroSection: React.FC = () => {
             </div>
             <div>
               <dt className="font-mono text-[11px] tracking-wider text-slate-400 uppercase">
-                Dual Income
+                Multi-Asset
               </dt>
               <dd className="mt-1 font-display text-lg font-bold text-cyan-300 sm:text-xl">
-                Trade &amp; Refer
+                All In One Place
               </dd>
             </div>
             <div>
@@ -114,15 +115,15 @@ export const HeroSection: React.FC = () => {
           </dl>
         </div>
 
-        {/* Right Column: Bespoke Watcher Artwork + Interactive Trade Blueprint */}
+        {/* Right Column: NextGen Watcher Logo Emblem + Interactive Trade Blueprint */}
         <div className="lg:col-span-5">
           <div className="relative overflow-hidden rounded-2xl border border-slate-300/15 bg-[#0B1020]/90 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
             {/* Artwork Header */}
-            <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-slate-300/10 bg-[#070A14]">
+            <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-slate-300/10 bg-[#05070E]">
               {!imgError ? (
                 <img
                   src={BRAND.logoSrc}
-                  alt="Market Watch Bitcoin hooded cyber-noir emblem"
+                  alt="NextGen Watcher official logo emblem"
                   onError={() => setImgError(true)}
                   className="h-full w-full object-cover object-center"
                 />
@@ -138,14 +139,14 @@ export const HeroSection: React.FC = () => {
 
               {/* Subtle gradient scrim into terminal panel */}
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/70 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/60 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-300/20 bg-[#05070E]/92 px-2.5 py-1 font-mono text-[10px] tracking-wider text-slate-200 uppercase">
                   <Sparkles className="h-3 w-3 shrink-0 text-amber-400" />
-                  Market Watch
+                  {BRAND.name}
                 </span>
                 <span className="whitespace-nowrap rounded-md border border-cyan-400/35 bg-[#061824]/92 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-300">
                   SAMPLE SETUP FORMAT

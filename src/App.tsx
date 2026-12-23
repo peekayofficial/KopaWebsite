@@ -7,7 +7,6 @@ import { ResultsAndProof } from './components/ResultsAndProof';
 import { FaqAndContact } from './components/FaqAndContact';
 import { FooterAndConcierge } from './components/FooterAndConcierge';
 import { TradersWindowPage } from './components/TradersWindowPage';
-import { AffiliatesWindowPage } from './components/AffiliatesWindowPage';
 
 export const App: React.FC = () => {
   const view =
@@ -17,10 +16,6 @@ export const App: React.FC = () => {
 
   if (view === 'traders') {
     return <TradersWindowPage />;
-  }
-
-  if (view === 'affiliates') {
-    return <AffiliatesWindowPage />;
   }
 
   return (

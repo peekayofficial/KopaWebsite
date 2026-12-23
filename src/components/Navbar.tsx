@@ -4,7 +4,7 @@ import { BRAND } from '../data/siteData';
 
 const NAV_LINKS = [
   { label: 'For Traders', href: '?view=traders', external: true },
-  { label: 'Affiliates', href: '?view=affiliates', external: true },
+  { label: 'Philosophy', href: '#philosophy', external: false },
   { label: 'How It Works', href: '#how-it-works', external: false },
   { label: 'Results', href: '#results', external: false },
   { label: 'FAQ', href: '#faq', external: false },
@@ -12,20 +12,17 @@ const NAV_LINKS = [
 
 export const WatcherMark: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
   <div
-    className={`overflow-hidden rounded-xl border border-cyan-400/45 bg-[#0B1020] shadow-[0_0_18px_rgba(34,211,238,0.2)] ${className}`}
+    className={`overflow-hidden rounded-xl border border-cyan-400/45 bg-[#05070E] shadow-[0_0_18px_rgba(34,211,238,0.2)] ${className}`}
   >
     <img
       src={BRAND.logoSrc}
-      alt={`${BRAND.name} Bitcoin Logo`}
+      alt={`${BRAND.name} Logo`}
       className="h-full w-full object-cover object-center"
     />
   </div>
 );
 
-export const Navbar: React.FC<{ isSubPage?: boolean; registerHref?: string }> = ({
-  isSubPage = false,
-  registerHref = BRAND.derivLink,
-}) => {
+export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const resolveHref = (item: (typeof NAV_LINKS)[number]) => {
@@ -48,7 +45,7 @@ export const Navbar: React.FC<{ isSubPage?: boolean; registerHref?: string }> = 
               {BRAND.name}
             </span>
             <span className="truncate font-mono text-[9px] tracking-tight text-cyan-400/95 sm:text-[10px] sm:tracking-wider">
-              {BRAND.domain}
+              {BRAND.subtitle}
             </span>
           </div>
         </a>
@@ -78,12 +75,12 @@ export const Navbar: React.FC<{ isSubPage?: boolean; registerHref?: string }> = 
             WhatsApp Desk
           </a>
           <a
-            href={isSubPage ? registerHref : '#get-signals'}
-            target={isSubPage ? '_blank' : undefined}
-            rel={isSubPage ? 'noopener noreferrer' : undefined}
+            href={isSubPage ? BRAND.weltradeLink : '?view=traders'}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2 text-xs font-bold text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.22)] transition-all hover:brightness-110"
           >
-            {isSubPage ? 'Register Now' : 'Get Free Signals'}
+            {isSubPage ? 'Register on Weltrade' : 'For Trading'}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -137,13 +134,13 @@ export const Navbar: React.FC<{ isSubPage?: boolean; registerHref?: string }> = 
                 Chat on WhatsApp ({BRAND.phoneDisplay})
               </a>
               <a
-                href={isSubPage ? registerHref : '#get-signals'}
-                target={isSubPage ? '_blank' : undefined}
-                rel={isSubPage ? 'noopener noreferrer' : undefined}
+                href={isSubPage ? BRAND.weltradeLink : '?view=traders'}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-[#05070E]"
               >
-                {isSubPage ? 'Register Now' : 'Get Free Signals'}
+                {isSubPage ? 'Register on Weltrade' : 'For Trading'}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

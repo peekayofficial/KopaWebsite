@@ -1,29 +1,28 @@
 export const BRAND = {
-  name: 'Market Watch',
-  domain: 'www.marketwatch.official.co.zw',
-  websiteUrl: 'https://www.marketwatch.official.co.zw',
-  logoSrc: '/market-watch-logo.jpg',
-  derivLink: 'https://t.deriv.link?t=MRUZ7GAWS3HY',
-  affiliateLink: 'https://track.gowt.me/visit/?bta=81373&brand=weltrade',
-  tagline: 'Navigating the Market. From Chats to Cash.',
+  name: 'NextGen Watcher',
+  subtitle: 'Global Trading Desk',
+  logoSrc: '/nextgen-watcher-logo.jpg',
+  heroArtworkSrc: '/watcher-hero.jpg',
+  weltradeLink: 'https://track.gowt.me/visit/?bta=81373&brand=weltrade',
+  tagline: 'Navigating the Market. Precision First.',
   motto: 'A No Trade is a good trade.',
-  category: 'Trading Education, Signals & Partner Network',
+  category: 'Trading Education & Market Analysis',
   location: 'Harare, Zimbabwe',
   hours: 'Always Open · Global Market Sessions',
   phoneDisplay: '+263 71 168 0162',
   phoneLocal: '071 168 0162',
   whatsappUrl:
-    'https://wa.me/263711680162?text=Hello%20Market%20Watch%2C%20I%20would%20like%20to%20get%20started%20with%20signals%20and%20onboarding.',
+    'https://wa.me/263711680162?text=Hello%20NextGen%20Watcher%2C%20I%20would%20like%20to%20get%20started%20with%20trading%20and%20onboarding.',
   whatsappTraderUrl:
-    'https://wa.me/263711680162?text=Hello%20Market%20Watch%2C%20I%20want%20to%20join%20as%20a%20Trader%20and%20receive%20free%20daily%20signals.',
-  whatsappAffiliateUrl:
-    'https://wa.me/263711680162?text=Hello%20Market%20Watch%2C%20I%20want%20to%20partner%20as%20an%20Affiliate%20on%20the%20revenue%20share%20model.',
+    'https://wa.me/263711680162?text=Hello%20NextGen%20Watcher%2C%20I%20want%20to%20get%20started%20with%20trading%20onboarding%20and%20beginner%20materials.',
+  whatsappMaterialsUrl:
+    'https://wa.me/263711680162?text=Hello%20NextGen%20Watcher%2C%20please%20send%20me%20the%20beginner%20trading%20PDF%20materials.',
   email: 'official.market.watcher@gmail.com',
   formSubmitEndpoint: 'https://formsubmit.co/ajax/official.market.watcher@gmail.com',
   socials: {
     facebook: {
       label: 'Facebook',
-      handle: 'Market Watch',
+      handle: 'NextGen Watcher',
       url: 'https://www.facebook.com/profile.php?id=61593646529534',
     },
     instagram: {
@@ -124,8 +123,8 @@ export const TRADABLE_MARKETS: MarketShowcaseItem[] = [
 export const TRADER_STEPS = [
   {
     step: '01',
-    title: 'Click on the link below',
-    detail: 'Use our official registration link at the bottom of this page to open the partner portal.',
+    title: 'Click on the Weltrade link below',
+    detail: 'Use our official Weltrade registration link at the bottom of this page to open your account.',
   },
   {
     step: '02',
@@ -135,7 +134,7 @@ export const TRADER_STEPS = [
   {
     step: '03',
     title: 'Complete verification',
-    detail: 'Upload your ID verification documents quickly so your account is fully unlocked.',
+    detail: 'Upload your ID verification documents quickly so your trading account is fully unlocked.',
   },
   {
     step: '04',
@@ -144,49 +143,28 @@ export const TRADER_STEPS = [
   },
 ];
 
-export const AFFILIATE_STEPS = [
-  {
-    step: '01',
-    title: 'Click on the link below',
-    detail: 'Open the official registration portal using the link at the bottom of this page.',
-  },
-  {
-    step: '02',
-    title: 'Register & complete verification',
-    detail: 'Sign up for your account and finish identity verification so commission payouts are enabled.',
-  },
-  {
-    step: '03',
-    title: 'Advertise your link',
-    detail: 'Share your unique referral link across WhatsApp, Facebook, TikTok, Instagram, or your network.',
-  },
-  {
-    step: '04',
-    title: 'Earn recurring commissions',
-    detail: 'Generate ongoing revenue share from active traders who register and trade through your link.',
-  },
-];
+export interface BeginnerMaterial {
+  id: string;
+  title: string;
+  level: string;
+  description: string;
+  fileUrl?: string;
+}
 
-export const AFFILIATE_BENEFITS = [
+export const BEGINNER_MATERIALS: BeginnerMaterial[] = [
   {
-    title: 'No Trading Required',
+    id: 'guide-foundations',
+    title: 'Beginner Trading Foundations (PDF)',
+    level: 'Module 01 · Starter Guide',
     description:
-      'You never have to analyze charts, manage stop losses, or place personal trades to earn as an affiliate.',
+      'Core market terminology, lot sizing, leverage basics, and how to read candlestick structure cleanly.',
   },
   {
-    title: 'Earn Commissions',
+    id: 'guide-orders-risk',
+    title: 'Limit Orders & Risk Management Playbook (PDF)',
+    level: 'Module 02 · Execution Rules',
     description:
-      'Receive competitive partner commissions generated from the trading activity of every trader you refer.',
-  },
-  {
-    title: 'Recurring Income Potential',
-    description:
-      'Build compounding long-term income as your referred community continues to trade across global markets.',
-  },
-  {
-    title: 'Build Your Own Network',
-    description:
-      'Grow a community around Market Watch signals and education while we help guide trader onboarding.',
+      'Step-by-step rules for Buy Limit, Sell Limit, Stop Loss placement, and protecting capital.',
   },
 ];
 
@@ -249,75 +227,54 @@ export const PHILOSOPHY_PILLARS = [
     code: '02',
     title: 'All Markets in One Place',
     description:
-      'Register once and trade Forex Pairs, Commodities, Derived Indices, Stocks, Stock Indices, and Crypto from a single unified platform.',
+      'Register once on Weltrade and trade Forex Pairs, Commodities, Derived Indices, Stocks, Stock Indices, and Crypto from a single unified platform.',
   },
   {
     code: '03',
-    title: 'From Chats to Cash',
+    title: 'Structured Execution & Mentorship',
     description:
-      'Clear mentorship, limit-order precision, and a transparent affiliate revenue share track turn market conversations into disciplined results.',
+      'Clear chart breakdowns, beginner PDF training materials, and strict Stop Loss / Take Profit discipline help traders build lasting consistency.',
   },
 ];
 
-export const PATHS = [
-  {
-    id: 'traders',
-    badge: 'PATH 01 · FOR TRADERS',
-    title: 'For Traders',
-    subtitle:
-      'Register and trade Forex Pairs, Commodities, Derived Indices, Stocks, and Crypto all in the same place—with free daily Market Watch signals.',
-    accent: 'cyan' as const,
-    features: [
-      'Free daily signals & sniper-level precision entries',
-      'Trade Forex, Gold, Derived Indices, Stocks & Crypto in one place',
-      '1-on-1 mentorship & Buy Limit / Sell Limit order discipline',
-      'Revenue share growth model & direct WhatsApp support',
-    ],
-    ctaLabel: 'For Traders — View Markets & Register',
-    ctaHref: '?view=traders',
-    openInNewWindow: true,
-    secondaryLabel: 'WhatsApp Desk',
-    secondaryHref: BRAND.whatsappTraderUrl,
-  },
-  {
-    id: 'affiliates',
-    badge: 'PATH 02 · FOR AFFILIATES',
-    title: 'For Affiliates',
-    subtitle:
-      'Start earning as an affiliate without trading—register, verify, advertise your link, and earn recurring commissions.',
-    accent: 'violet' as const,
-    features: [
-      'No trading required — earn without watching charts',
-      'Earn commissions from active traders in your network',
-      'Recurring income potential as your referrals trade',
-      'Step-by-step onboarding & promotional support',
-    ],
-    ctaLabel: 'Start Earning as an Affiliate',
-    ctaHref: '?view=affiliates',
-    openInNewWindow: true,
-    secondaryLabel: 'WhatsApp Partner Desk',
-    secondaryHref: BRAND.whatsappAffiliateUrl,
-  },
-];
+export const TRADER_PATH = {
+  id: 'traders',
+  badge: 'UNIFIED TRADER ACCESS · WELTRADE',
+  title: 'For Traders',
+  subtitle:
+    'Register on Weltrade and trade Forex Pairs, Commodities, Derived Indices, Stocks, and Crypto all in the same place—plus download beginner trading materials.',
+  features: [
+    'Structured setups & sniper-level Buy Limit / Sell Limit entries',
+    'Trade Forex, Gold, Derived Indices, Stocks & Crypto in one place',
+    'Downloadable beginner trading materials & 1-on-1 mentorship',
+    'Strict risk management & anti-overtrading discipline',
+  ],
+  ctaLabel: 'For Trading — Markets & Beginner PDFs',
+  ctaHref: '?view=traders',
+  weltradeLabel: 'Register on Weltrade',
+  weltradeHref: BRAND.weltradeLink,
+  whatsappLabel: 'WhatsApp Desk',
+  whatsappHref: BRAND.whatsappTraderUrl,
+};
 
 export const HOW_IT_WORKS = [
   {
     step: '01',
-    title: 'Choose Traders or Affiliates',
+    title: 'Explore Markets & Beginner PDFs',
     detail:
-      'Open either the Traders Markets guide or the Affiliate Partner window to review exact steps and requirements.',
+      'Open the For Trading page to inspect all 6 market categories and download beginner training materials.',
   },
   {
     step: '02',
     title: 'Register & Complete Verification',
     detail:
-      'Use our official registration link, create your account, and complete quick identity verification.',
+      'Click our official Weltrade link, create your unified account, and complete quick identity verification.',
   },
   {
     step: '03',
-    title: 'Trade All Markets or Advertise & Earn',
+    title: 'Trade All Markets With Precision',
     detail:
-      'Trade Forex, Commodities, Derived Indices, Stocks & Crypto in one place—or advertise your partner link and earn commissions.',
+      'Execute Forex Pairs, Commodities, Derived Indices, Stocks, and Crypto from one desk with defined risk.',
   },
 ];
 
@@ -401,36 +358,32 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      'The signals are structured and easy to follow. Exact Buy Limit entries, Stop Loss, and Take Profit levels remove all the guesswork.',
+      'The setups are structured and easy to follow. Exact Buy Limit entries, Stop Loss, and Take Profit levels remove all the guesswork.',
     author: 'Nomsa C.',
-    role: 'Derived Indices Member',
+    role: 'Derived Indices Trader',
     initials: 'NC',
   },
   {
     quote:
-      'The affiliate model makes long-term sense. No trading required—I simply share my verified link and earn recurring commissions.',
+      'Starting with the beginner materials and clear risk rules helped me stop overtrading and wait for high-probability setups.',
     author: 'Daniel R.',
-    role: 'Market Watch Affiliate Partner',
+    role: 'NextGen Watcher Member',
     initials: 'DR',
   },
 ];
 
 export const FAQS = [
   {
-    q: 'What can I trade after registering through Market Watch?',
-    a: 'You can register once and trade Forex Pairs (EUR/USD, USD/JPY), Commodities (Gold, Silver), Derived Indices (Vol 100, USD Basket), Stocks (NVDA, AMZN), Stock Indices (Wall St 30, US 500), and Crypto (BTC, ETH) all in the same place.',
+    q: 'What can I trade after registering through NextGen Watcher?',
+    a: 'You can register once on Weltrade and trade Forex Pairs (EUR/USD, USD/JPY), Commodities (Gold, Silver), Derived Indices (Vol 100, USD Basket), Stocks (NVDA, AMZN), Stock Indices (Wall St 30, US 500), and Crypto (BTC, ETH) all in the same place.',
   },
   {
-    q: 'How do I start trading with Market Watch?',
-    a: 'Click "For Traders", follow the 4 onboarding steps, click the official registration link at the bottom of the page, register your account, complete verification, and begin trading.',
+    q: 'How do I start trading with NextGen Watcher?',
+    a: 'Click "For Trading", review the market categories and beginner materials, click the official Weltrade registration link at the bottom of the page, register your account, complete verification, and begin trading.',
   },
   {
-    q: 'How do I start earning as an Affiliate without trading?',
-    a: 'Click "Start Earning as an Affiliate", register via our link, complete verification, advertise your personal referral link, and earn recurring commissions—no trading required.',
-  },
-  {
-    q: 'Are daily signals really free?',
-    a: 'Yes. Reach out on WhatsApp (+263 71 168 0162) or submit your email in the signup form below to get connected with Market Watch daily setups.',
+    q: 'Where can I get beginner trading PDFs?',
+    a: 'Open the "For Trading" page to access the Beginner Trading Materials library, or reach out directly on WhatsApp (+263 71 168 0162) for starter guides and onboarding help.',
   },
   {
     q: 'What does "A No Trade is a good trade" mean?',

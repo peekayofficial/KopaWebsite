@@ -11,14 +11,14 @@ import {
 } from 'lucide-react';
 import { BRAND, FAQS } from '../data/siteData';
 
-type TrackChoice = 'Trader Signals' | 'Affiliate Partner' | 'Both Traders & Affiliates';
+type TrackChoice = 'Beginner Materials' | '1-on-1 Mentorship' | 'Weltrade Account Setup';
 
 export const FaqAndContact: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
-  const [track, setTrack] = useState<TrackChoice>('Trader Signals');
+  const [track, setTrack] = useState<TrackChoice>('Beginner Materials');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -46,7 +46,7 @@ export const FaqAndContact: React.FC = () => {
           email: email.trim(),
           whatsapp: whatsapp.trim() || 'Not provided',
           interest_path: track,
-          _subject: `New ${track} Request — ${BRAND.name} (${BRAND.domain})`,
+          _subject: `New ${track} Request — ${BRAND.name}`,
         }),
       });
 
@@ -109,19 +109,19 @@ export const FaqAndContact: React.FC = () => {
       </section>
 
       {/* Lead Capture + Direct Contact Desk */}
-      <section id="get-signals" className="border-b border-slate-300/10 bg-[#05070E] py-20 sm:py-24">
+      <section id="get-started" className="border-b border-slate-300/10 bg-[#05070E] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left: Interactive Signal & Partner Signup Form */}
+          {/* Left: Interactive Onboarding & Support Form */}
           <div className="rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-[#0D1528] to-[#080C18] p-7 sm:p-10 lg:col-span-7">
             <p className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
               Direct Access
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-              Get Free Trading Signals &amp; Onboarding
+              Request Beginner PDFs &amp; Trader Onboarding
             </h2>
             <p className="mt-2 text-sm text-slate-300">
-              Leave your contact details to receive free daily setup alerts, mentorship info, or
-              affiliate revenue share terms directly from the {BRAND.name} desk.
+              Leave your contact details to receive starter trading materials, mentorship info, or
+              Weltrade account setup assistance directly from the {BRAND.name} desk.
             </p>
 
             {status === 'submitted' ? (
@@ -169,9 +169,9 @@ export const FaqAndContact: React.FC = () => {
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
                     {(
                       [
-                        'Trader Signals',
-                        'Affiliate Partner',
-                        'Both Traders & Affiliates',
+                        'Beginner Materials',
+                        '1-on-1 Mentorship',
+                        'Weltrade Account Setup',
                       ] as TrackChoice[]
                     ).map((option) => {
                       const active = track === option;
@@ -260,7 +260,7 @@ export const FaqAndContact: React.FC = () => {
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-3.5 text-sm font-bold text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.2)] transition-all hover:brightness-110 disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
-                    {status === 'submitting' ? 'Sending...' : 'Get Free Signals'}
+                    {status === 'submitting' ? 'Sending...' : 'Send Onboarding Request'}
                   </button>
                   <a
                     href={prefilledWhatsappLink}
@@ -282,7 +282,7 @@ export const FaqAndContact: React.FC = () => {
               <h3 className="font-display text-xl font-bold text-white">
                 Official {BRAND.name} Desk
               </h3>
-              <p className="mt-1 font-mono text-xs text-cyan-300">{BRAND.domain}</p>
+              <p className="mt-1 font-mono text-xs text-cyan-300">{BRAND.subtitle}</p>
               <p className="mt-1.5 text-sm text-slate-400">{BRAND.tagline}</p>
 
               <div className="mt-6 space-y-4">
