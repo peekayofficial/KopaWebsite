@@ -43,7 +43,7 @@ export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
                   rel="noopener noreferrer"
                   className="hover:text-cyan-300"
                 >
-                  For Traders (All Markets)
+                  For Trading (Markets &amp; PDFs)
                 </a>
               </li>
               <li>
@@ -53,7 +53,7 @@ export const FooterAndConcierge: React.FC<{ isSubPage?: boolean }> = ({
                   rel="noopener noreferrer"
                   className="hover:text-cyan-300"
                 >
-                  Register on Weltrade
+                  For Traders (Weltrade)
                 </a>
               </li>
               <li>

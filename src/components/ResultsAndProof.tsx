@@ -179,7 +179,7 @@ export const ResultsAndProof: React.FC = () => {
               Community Feedback
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              What Our Traders &amp; Partners Say
+              What Our Traders Say
             </h2>
           </div>
 

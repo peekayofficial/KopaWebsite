@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
           <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.07] px-3.5 py-1.5 text-xs font-medium text-cyan-200">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22D3EE]" />
             <span className="font-mono tracking-wide uppercase">
-              {BRAND.name} · Weltrade Partner
+              {BRAND.name} · {BRAND.subtitle}
             </span>
           </div>
 

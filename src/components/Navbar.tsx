@@ -3,7 +3,7 @@ import { Menu, X, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../data/siteData';
 
 const NAV_LINKS = [
-  { label: 'For Traders', href: '?view=traders', external: true },
+  { label: 'For Traders', href: BRAND.weltradeLink, external: true },
   { label: 'Philosophy', href: '#philosophy', external: false },
   { label: 'How It Works', href: '#how-it-works', external: false },
   { label: 'Results', href: '#results', external: false },
