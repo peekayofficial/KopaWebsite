@@ -10,14 +10,25 @@ export function getRecipientEmail() {
   return (process.env.CONTACT_TO_EMAIL || DEFAULT_RECIPIENT).trim();
 }
 
+function stripOuterQuotes(value) {
+  const trimmed = String(value || '').trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 /**
  * Resolves SMTP / API configuration from environment variables.
  */
 export function getMailConfig() {
   const recipient = getRecipientEmail();
-  const rawSmtpPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').trim();
-  const smtpUser = (process.env.SMTP_USER || recipient).trim();
-  const smtpHost = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
+  const rawSmtpPass = stripOuterQuotes(process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '');
+  const smtpUser = stripOuterQuotes(process.env.SMTP_USER || recipient);
+  const smtpHost = stripOuterQuotes(process.env.SMTP_HOST || 'smtp.gmail.com');
   const smtpPort = Number(process.env.SMTP_PORT || 465);
   // Google displays App Passwords as four 4-letter groups separated by spaces; strip those spaces safely.
   const smtpPass =
@@ -25,7 +36,7 @@ export function getMailConfig() {
     /^[a-z]{4}(?:\s+[a-z]{4}){3}$/i.test(rawSmtpPass)
       ? rawSmtpPass.replace(/\s+/g, '')
       : rawSmtpPass;
-  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+  const resendApiKey = stripOuterQuotes(process.env.RESEND_API_KEY || '');
   const isTestTransport = process.env.MAIL_MODE === 'test';
 
   let provider = null;
@@ -47,6 +58,26 @@ export function getMailConfig() {
     resendFrom: (process.env.RESEND_FROM_EMAIL || `NextGen Watcher <onboarding@resend.dev>`).trim(),
     provider,
     configured: provider === 'smtp' || provider === 'resend',
+  };
+}
+
+/**
+ * Returns strictly non-secret shape diagnostics to troubleshoot mail auth errors in logs.
+ */
+export function getSafeMailDiagnostics(config = getMailConfig()) {
+  const rawPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').trim();
+  return {
+    provider: config.provider,
+    smtpHost: config.smtpHost,
+    smtpPort: config.smtpPort,
+    smtpUserValidEmail: EMAIL_REGEX.test(config.smtpUser),
+    smtpUserIsGmail: config.smtpUser.toLowerCase().endsWith('@gmail.com'),
+    smtpUserSameAsRecipient: config.smtpUser.toLowerCase() === config.recipient.toLowerCase(),
+    smtpPassLength: config.smtpPass.length,
+    smtpPassIs16Alpha: /^[a-z]{16}$/i.test(config.smtpPass),
+    smtpPassStartsWithRe: config.smtpPass.startsWith('re_'),
+    smtpPassHadOuterQuotes: rawPass !== stripOuterQuotes(rawPass),
+    smtpPassHasWhitespace: /\s/.test(config.smtpPass),
   };
 }
 

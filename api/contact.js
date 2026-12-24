@@ -1,4 +1,4 @@
-import { sendContactEmail, validateContactPayload } from '../server/mailer.mjs';
+import { getSafeMailDiagnostics, sendContactEmail, validateContactPayload } from '../server/mailer.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -50,7 +50,9 @@ export default async function handler(req, res) {
       recipient: result.recipient,
     });
   } catch (err) {
-    console.error('[nextgen-watcher/api/contact] Email send failed:', err);
+    console.error('[nextgen-watcher/api/contact] Email send failed:', err, {
+      diagnostics: getSafeMailDiagnostics(),
+    });
     return res.status(502).json({
       ok: false,
       delivered: false,
