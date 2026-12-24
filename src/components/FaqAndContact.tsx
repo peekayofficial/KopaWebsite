@@ -12,18 +12,14 @@ import {
 } from 'lucide-react';
 import { BRAND, FAQS } from '../data/siteData';
 
-type TrackChoice =
-  | 'Beginner Materials'
-  | '1-on-1 Mentorship'
-  | 'Weltrade Account Setup'
-  | 'General Inquiry';
+type TrackChoice = '1-on-1 Mentorship' | 'Weltrade Account Setup';
 
 export const FaqAndContact: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
-  const [track, setTrack] = useState<TrackChoice>('Beginner Materials');
+  const [track, setTrack] = useState<TrackChoice>('1-on-1 Mentorship');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<
@@ -186,8 +182,8 @@ export const FaqAndContact: React.FC = () => {
             </h2>
             <p className="mt-2 text-sm text-slate-300">
               Send a message directly to{' '}
-              <span className="font-mono text-cyan-300">{BRAND.email}</span> for starter PDFs,
-              mentorship info, or Weltrade account assistance from the {BRAND.name} desk.
+              <span className="font-mono text-cyan-300">{BRAND.email}</span> for 1-on-1 mentorship
+              info or Weltrade account setup assistance from the {BRAND.name} desk.
             </p>
 
             {status === 'submitted' ? (
@@ -282,17 +278,11 @@ export const FaqAndContact: React.FC = () => {
 
                 <div>
                   <span className="block font-mono text-[11px] tracking-wider text-slate-300 uppercase">
-                    Select Topic
+                    Select Your Path
                   </span>
-                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                    {(
-                      [
-                        'Beginner Materials',
-                        '1-on-1 Mentorship',
-                        'Weltrade Account Setup',
-                        'General Inquiry',
-                      ] as TrackChoice[]
-                    ).map((option) => {
+                  <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {(['1-on-1 Mentorship', 'Weltrade Account Setup'] as TrackChoice[]).map(
+                      (option) => {
                       const active = track === option;
                       return (
                         <button
