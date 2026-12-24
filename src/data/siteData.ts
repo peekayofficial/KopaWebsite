@@ -259,8 +259,6 @@ export const TRADER_PATH = {
   ],
   ctaLabel: 'For Trading — Markets & Beginner PDFs',
   ctaHref: '?view=traders',
-  weltradeLabel: 'Register on Weltrade',
-  weltradeHref: BRAND.weltradeLink,
   whatsappLabel: 'WhatsApp Desk',
   whatsappHref: BRAND.whatsappTraderUrl,
 };

@@ -99,16 +99,6 @@ export const PhilosophyAndPaths: React.FC = () => {
                 </a>
 
                 <a
-                  href={TRADER_PATH.weltradeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-5 py-3.5 text-sm font-semibold text-cyan-200 transition-colors hover:border-cyan-400/60 hover:bg-cyan-400/20"
-                >
-                  {TRADER_PATH.weltradeLabel}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
-                <a
                   href={TRADER_PATH.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -116,21 +106,6 @@ export const PhilosophyAndPaths: React.FC = () => {
                 >
                   {TRADER_PATH.whatsappLabel}
                 </a>
-
-                <div className="mt-1 border-t border-slate-300/10 pt-3">
-                  <span className="block font-mono text-[10px] tracking-wider text-slate-400 uppercase">
-                    Official Weltrade Trader Link
-                  </span>
-                  <a
-                    href={BRAND.weltradeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 break-all font-mono text-[11px] text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-200"
-                  >
-                    {BRAND.weltradeLink}
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                </div>
               </div>
             </div>
           </article>

@@ -279,23 +279,15 @@ export const TradersWindowPage: React.FC = () => {
                 </li>
               </ul>
 
-              <div className="mt-8 flex flex-col items-center gap-3">
+              <div className="mt-8 flex flex-col items-center">
                 <a
                   href={BRAND.weltradeLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-8 py-4 text-sm font-bold text-[#05070E] shadow-[0_0_32px_rgba(34,211,238,0.28)] transition-all hover:scale-[1.02] hover:brightness-110 sm:text-base"
                 >
-                  Register on Weltrade &amp; Trade Now
+                  For Traders — Open Account &amp; Trade
                   <ArrowUpRight className="h-5 w-5" />
-                </a>
-                <a
-                  href={BRAND.weltradeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all font-mono text-xs text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-200"
-                >
-                  {BRAND.weltradeLink}
                 </a>
               </div>
             </div>

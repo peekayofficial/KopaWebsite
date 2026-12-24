@@ -80,7 +80,7 @@ export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false })
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2 text-xs font-bold text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.22)] transition-all hover:brightness-110"
           >
-            {isSubPage ? 'Register on Weltrade' : 'For Trading'}
+            {isSubPage ? 'For Traders' : 'For Trading'}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -140,7 +140,7 @@ export const Navbar: React.FC<{ isSubPage?: boolean }> = ({ isSubPage = false })
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-[#05070E]"
               >
-                {isSubPage ? 'Register on Weltrade' : 'For Trading'}
+                {isSubPage ? 'For Traders' : 'For Trading'}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
