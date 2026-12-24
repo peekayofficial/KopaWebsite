@@ -18,7 +18,7 @@ export const BRAND = {
   whatsappMaterialsUrl:
     'https://wa.me/263711680162?text=Hello%20NextGen%20Watcher%2C%20please%20send%20me%20the%20beginner%20trading%20PDF%20materials.',
   email: 'official.market.watcher@gmail.com',
-  formSubmitEndpoint: 'https://formsubmit.co/ajax/official.market.watcher@gmail.com',
+  contactEndpoint: '/api/contact',
   socials: {
     facebook: {
       label: 'Facebook',

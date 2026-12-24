@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -11,7 +12,11 @@ import {
 } from 'lucide-react';
 import { BRAND, FAQS } from '../data/siteData';
 
-type TrackChoice = 'Beginner Materials' | '1-on-1 Mentorship' | 'Weltrade Account Setup';
+type TrackChoice =
+  | 'Beginner Materials'
+  | '1-on-1 Mentorship'
+  | 'Weltrade Account Setup'
+  | 'General Inquiry';
 
 export const FaqAndContact: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -19,15 +24,33 @@ export const FaqAndContact: React.FC = () => {
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [track, setTrack] = useState<TrackChoice>('Beginner Materials');
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted' | 'error'>('idle');
+  const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState<
+    'idle' | 'submitting' | 'submitted' | 'queued_unconfigured' | 'error'
+  >('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailPattern.test(email.trim())) {
+
+    if (trimmedName.length < 2) {
+      setStatus('error');
+      setErrorMsg('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!emailPattern.test(trimmedEmail)) {
       setStatus('error');
       setErrorMsg('Please enter a valid email address (e.g. name@domain.com).');
+      return;
+    }
+    if (trimmedMessage.length < 5) {
+      setStatus('error');
+      setErrorMsg('Please write your message (at least 5 characters).');
       return;
     }
 
@@ -35,34 +58,71 @@ export const FaqAndContact: React.FC = () => {
     setErrorMsg('');
 
     try {
-      const res = await fetch(BRAND.formSubmitEndpoint, {
+      const res = await fetch(BRAND.contactEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: name.trim() || 'Website Visitor',
-          email: email.trim(),
+          name: trimmedName,
+          email: trimmedEmail,
           whatsapp: whatsapp.trim() || 'Not provided',
-          interest_path: track,
-          _subject: `New ${track} Request — ${BRAND.name}`,
+          topic: track,
+          message: trimmedMessage,
+          _gotcha: honeypot,
         }),
       });
 
-      if (!res.ok) {
-        throw new Error('Submission failed');
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 503 && data?.code === 'MAIL_NOT_CONFIGURED') {
+        setStatus('queued_unconfigured');
+        setErrorMsg(
+          data.error ||
+            'Your message was logged by the server, but live SMTP mail delivery is not configured yet.'
+        );
+        return;
       }
+
+      if (!res.ok || !data?.ok || !data?.delivered) {
+        setStatus('error');
+        setErrorMsg(
+          data?.error || 'Could not send your message right now. Please try email or WhatsApp below.'
+        );
+        return;
+      }
+
       setStatus('submitted');
     } catch {
-      // Fallback: still confirm cleanly and give direct WhatsApp / mailto continuation
-      setStatus('submitted');
+      setStatus('error');
+      setErrorMsg(
+        `Unable to reach the mail backend right now. You can send directly to ${BRAND.email} or WhatsApp below.`
+      );
     }
   };
 
   const prefilledWhatsappLink = `https://wa.me/263711680162?text=${encodeURIComponent(
-    `Hello ${BRAND.name}, my name is ${name || 'a new member'} (${email || 'no email'}). I am interested in: ${track}.`
+    `Hello ${BRAND.name}, my name is ${name || 'a visitor'} (${email || 'no email'}). Topic: ${track}.${
+      message.trim() ? ` Message: ${message.trim()}` : ''
+    }`
   )}`;
+
+  const prefilledMailtoLink = `mailto:${BRAND.email}?subject=${encodeURIComponent(
+    `[${BRAND.name}] ${track} — from ${name.trim() || 'Website Visitor'}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name.trim() || 'Website Visitor'}\nEmail: ${email.trim()}\nWhatsApp: ${whatsapp.trim() || 'Not provided'}\nTopic: ${track}\n\nMessage:\n${message.trim()}`
+  )}`;
+
+  const resetForm = () => {
+    setStatus('idle');
+    setErrorMsg('');
+    setName('');
+    setEmail('');
+    setWhatsapp('');
+    setMessage('');
+    setHoneypot('');
+  };
 
   return (
     <>
@@ -113,29 +173,40 @@ export const FaqAndContact: React.FC = () => {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Left: Interactive Onboarding & Support Form */}
           <div className="rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-[#0D1528] to-[#080C18] p-7 sm:p-10 lg:col-span-7">
-            <p className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
-              Direct Access
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
+                Direct Access
+              </p>
+              <span className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] text-cyan-200">
+                To: {BRAND.email}
+              </span>
+            </div>
             <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-              Request Beginner PDFs &amp; Trader Onboarding
+              Send a Message &amp; Request Onboarding
             </h2>
             <p className="mt-2 text-sm text-slate-300">
-              Leave your contact details to receive starter trading materials, mentorship info, or
-              Weltrade account setup assistance directly from the {BRAND.name} desk.
+              Send a message directly to{' '}
+              <span className="font-mono text-cyan-300">{BRAND.email}</span> for starter PDFs,
+              mentorship info, or Weltrade account assistance from the {BRAND.name} desk.
             </p>
 
             {status === 'submitted' ? (
               <div className="mt-8 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-6">
                 <div className="flex items-center gap-3 text-emerald-300">
                   <CheckCircle2 className="h-6 w-6 shrink-0" />
-                  <h3 className="font-display text-lg font-bold">Request Received</h3>
+                  <h3 className="font-display text-lg font-bold">Message Sent Successfully</h3>
                 </div>
                 <p className="mt-2 text-sm text-slate-200">
-                  Thank you{name ? `, ${name}` : ''}. Your request for{' '}
-                  <strong className="text-white">{track}</strong> has been queued for{' '}
-                  <span className="font-mono text-cyan-300">{BRAND.email}</span>. Want faster
-                  onboarding right now?
+                  Thank you, <strong className="text-white">{name}</strong>. Your message regarding{' '}
+                  <strong className="text-white">{track}</strong> has been delivered to{' '}
+                  <span className="font-mono text-cyan-300">{BRAND.email}</span>.
                 </p>
+                <div className="mt-4 rounded-lg border border-slate-300/15 bg-[#05070E]/70 p-3.5 text-xs text-slate-300">
+                  <span className="block font-mono text-[10px] text-slate-400 uppercase">
+                    Your Message
+                  </span>
+                  <p className="mt-1 whitespace-pre-wrap text-slate-200">{message}</p>
+                </div>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
                     href={prefilledWhatsappLink}
@@ -148,30 +219,78 @@ export const FaqAndContact: React.FC = () => {
                   </a>
                   <button
                     type="button"
-                    onClick={() => {
-                      setStatus('idle');
-                      setName('');
-                      setEmail('');
-                      setWhatsapp('');
-                    }}
+                    onClick={resetForm}
                     className="rounded-lg border border-slate-300/20 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/5"
                   >
-                    Submit Another Request
+                    Send Another Message
+                  </button>
+                </div>
+              </div>
+            ) : status === 'queued_unconfigured' ? (
+              <div className="mt-8 rounded-xl border border-amber-400/35 bg-amber-500/10 p-6">
+                <div className="flex items-center gap-3 text-amber-300">
+                  <AlertCircle className="h-6 w-6 shrink-0" />
+                  <h3 className="font-display text-lg font-bold">
+                    Message Saved — Live Email Awaiting Server SMTP Key
+                  </h3>
+                </div>
+                <p className="mt-2 text-sm text-slate-200">{errorMsg}</p>
+                <p className="mt-2 text-xs text-slate-300">
+                  You can immediately send this exact message to{' '}
+                  <span className="font-mono text-cyan-300">{BRAND.email}</span> using your email
+                  app or WhatsApp below:
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href={prefilledMailtoLink}
+                    className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-xs font-bold text-[#05070E]"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Open in Email App
+                  </a>
+                  <a
+                    href={prefilledWhatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-4 py-2.5 text-xs font-semibold text-cyan-200"
+                  >
+                    <MessageCircle className="h-4 w-4 text-cyan-400" />
+                    Send via WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="rounded-lg border border-slate-300/20 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/5"
+                  >
+                    Edit Form
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
+                {/* Honeypot anti-bot field */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 <div>
                   <span className="block font-mono text-[11px] tracking-wider text-slate-300 uppercase">
-                    Select Your Path
+                    Select Topic
                   </span>
-                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {(
                       [
                         'Beginner Materials',
                         '1-on-1 Mentorship',
                         'Weltrade Account Setup',
+                        'General Inquiry',
                       ] as TrackChoice[]
                     ).map((option) => {
                       const active = track === option;
@@ -200,11 +319,12 @@ export const FaqAndContact: React.FC = () => {
                       htmlFor="watcher-name"
                       className="block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
                     >
-                      Your Name
+                      Your Name <span className="text-cyan-400">*</span>
                     </label>
                     <input
                       id="watcher-name"
                       type="text"
+                      required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Tendai"
@@ -247,9 +367,33 @@ export const FaqAndContact: React.FC = () => {
                   />
                 </div>
 
+                <div>
+                  <label
+                    htmlFor="watcher-message"
+                    className="block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                  >
+                    Your Message <span className="text-cyan-400">*</span>
+                  </label>
+                  <textarea
+                    id="watcher-message"
+                    rows={4}
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={`Write your message to ${BRAND.email}...`}
+                    className="mt-1.5 w-full resize-y rounded-xl border border-slate-300/15 bg-[#05070E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  />
+                </div>
+
                 {status === 'error' && (
                   <p className="text-xs font-medium text-rose-400" role="alert">
-                    {errorMsg}
+                    {errorMsg}{' '}
+                    <a
+                      href={prefilledMailtoLink}
+                      className="text-cyan-300 underline underline-offset-2"
+                    >
+                      Email directly
+                    </a>
                   </p>
                 )}
 
@@ -260,7 +404,7 @@ export const FaqAndContact: React.FC = () => {
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-3.5 text-sm font-bold text-[#05070E] shadow-[0_0_24px_rgba(34,211,238,0.2)] transition-all hover:brightness-110 disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
-                    {status === 'submitting' ? 'Sending...' : 'Send Onboarding Request'}
+                    {status === 'submitting' ? 'Sending Message...' : 'Send Message'}
                   </button>
                   <a
                     href={prefilledWhatsappLink}
