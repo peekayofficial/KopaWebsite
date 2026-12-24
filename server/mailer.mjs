@@ -15,10 +15,16 @@ export function getRecipientEmail() {
  */
 export function getMailConfig() {
   const recipient = getRecipientEmail();
-  const smtpPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').trim();
+  const rawSmtpPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').trim();
   const smtpUser = (process.env.SMTP_USER || recipient).trim();
   const smtpHost = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
   const smtpPort = Number(process.env.SMTP_PORT || 465);
+  // Google displays App Passwords as four 4-letter groups separated by spaces; strip those spaces safely.
+  const smtpPass =
+    smtpHost.toLowerCase().includes('gmail.com') &&
+    /^[a-z]{4}(?:\s+[a-z]{4}){3}$/i.test(rawSmtpPass)
+      ? rawSmtpPass.replace(/\s+/g, '')
+      : rawSmtpPass;
   const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
   const isTestTransport = process.env.MAIL_MODE === 'test';
 
